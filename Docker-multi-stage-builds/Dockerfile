@@ -5,7 +5,7 @@ COPY main.c main.c
 WORKDIR /
 RUN gcc -static -omain main.c
 
-FROM ubuntu:latest AS runtime
+FROM scratch AS runtime
 COPY --from=build /main /main
 
 ENTRYPOINT ["/main"]
